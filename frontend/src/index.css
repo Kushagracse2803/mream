@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens: black + gold + brushed silver (from the MREAM logo) ---------- */
+@theme {
+  --color-ink: #0a0a0b;
+  --color-coal: #121214;
+  --color-slate: #1a1a1e;
+  --color-line: #2a2a30;
+  --color-gold: #c9a24b;
+  --color-gold-soft: #e6c375;
+  --color-gold-deep: #9a7428;
+  --color-silver: #b9bcc4;
+  --color-mist: #8a8d96;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: #ececee;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #0a0a0b;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-soft);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Reusable look ---------- */
+.gold-text {
+  background: linear-gradient(120deg, #f0d58a 0%, #c9a24b 45%, #9a7428 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.gold-border-hover {
+  position: relative;
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+.gold-border-hover:hover {
+  border-color: rgba(201, 162, 75, 0.55);
+  box-shadow: 0 0 0 1px rgba(201, 162, 75, 0.25), 0 18px 50px -20px rgba(201, 162, 75, 0.35);
+  transform: translateY(-4px);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0a0a0b;
+  background: linear-gradient(120deg, #f0d58a, #c9a24b 55%, #b8892f);
+  box-shadow: 0 10px 30px -12px rgba(201, 162, 75, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 38px -12px rgba(201, 162, 75, 0.85);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #ececee;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-soft);
+  background: rgba(201, 162, 75, 0.06);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Ambient background glow + fine grain */
+.ambient::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 70%;
+  background:
+    radial-gradient(40% 50% at 25% 30%, rgba(201, 162, 75, 0.16), transparent 70%),
+    radial-gradient(35% 45% at 80% 20%, rgba(185, 188, 196, 0.08), transparent 70%);
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(2%, 3%, 0) scale(1.08); }
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  color: #ececee;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.field::placeholder { color: #6d7079; }
+.field:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: rgba(201, 162, 75, 0.05);
+}
+select.field option { background: #1a1a1e; color: #ececee; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

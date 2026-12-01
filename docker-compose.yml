@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      # Overrides the value in .env so the database lives in the persistent volume
+      DATABASE_URL: sqlite:////data/mream.db
+      CORS_ORIGINS: http://localhost:8081
+    volumes:
+      - mream-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mream-data:
